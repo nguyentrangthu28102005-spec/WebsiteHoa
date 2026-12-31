@@ -176,8 +176,9 @@ def identify_for_website(image):
         return None, "Bạn hãy tải lên một ảnh hoa.", None
 
     resized = tf.image.resize(image, IMAGE_SIZE)
+        print("Bắt đầu chạy mô hình", flush=True)
     scores = model(resized[None, ...], training=False).numpy()[0]
-    best_index = int(scores.argmax())
+    print("Mô hình đã trả kết quả", flush=True)
 
     if best_index == OTHER_ID:
         return (
